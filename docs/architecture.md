@@ -45,7 +45,6 @@ dataportal/
 │   ├── group-wins-chart.tsx
 │   ├── vote-details-view.tsx
 │   ├── theme-articles.tsx
-│   ├── theme-coalitions.tsx
 │   ├── parliament-hemicycle.tsx
 │   ├── navigation-header.tsx
 │   ├── footer.tsx
