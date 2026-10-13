@@ -161,12 +161,11 @@ Each task is self-contained and can be completed independently.
    }
    ```
 
-2. In every file that defines a local fetcher, replace the local definition with an import. Files to update (16 occurrences):
+2. In every file that defines a local fetcher, replace the local definition with an import. Files to update (15 occurrences):
    - `components/parliament-hemicycle.tsx` (line 37)
    - `components/danish-mep-votes-chart.tsx` (line 104)
    - `components/winning-coalition-column-chart.tsx` (line 33)
    - `components/frequent-coalitions-bar-chart.tsx` (line 36)
-   - `components/theme-coalitions.tsx` (line 32)
    - `app/theme-winning-coalitions/page.tsx` (line 9)
    - `app/committee/page.tsx` (line 20)
    - `app/vote/page.tsx` (line 14)

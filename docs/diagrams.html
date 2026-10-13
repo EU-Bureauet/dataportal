@@ -234,7 +234,6 @@ graph LR
         MDV["MEPDisagreementsView"]
         NPD["NationalPartyDisagreementsView"]
         MO["MEPsOverview"]
-        TC["ThemeCoalitions"]
         TA["ThemeArticles<br/>(runtime WP fetch)"]
         TDC["ThemeDonutChart"]
         LV_PAGE["LatestVotes page<br/>(swaps to theme_votes_*.json<br/>when search+eurovoc match)"]
@@ -246,9 +245,7 @@ graph LR
     end
 
     COAL -->|useSWR| FBC
-    COAL -->|useSWR| TC
     COAL -->|prop| SB
-    PAIR -->|useSWR| TC
     PAIR -->|useSWR| HM
     WINS -->|useSWR| WCC
     WINS -->|useSWR| GWC
@@ -265,10 +262,8 @@ graph LR
     MDET -->|useSWR| MO
     TIPS -->|useSWR| FBC
     TIPS -->|useSWR| WCC
-    TIPS -->|useSWR| TC
     NAMES -->|import/useSWR| FBC
     NAMES -->|import/useSWR| WCC
-    NAMES -->|import/useSWR| TC
     NAMES -->|import/useSWR| GWC
     NAMES -->|import/useSWR| VDV
     NAMES -->|import/useSWR| HM
@@ -277,7 +272,6 @@ graph LR
     GC --> FBC
     GC --> WCC
     GC --> HM
-    GC --> TC
     GC --> SB
     GC --> GWC
     GC --> MDV
@@ -293,7 +287,7 @@ graph LR
     classDef ext fill:#f5c2e7,stroke:#ea76cb,color:#000
 
     class COAL,PAIR,WINS,VOTES,TVOTES,MEPS,DANISH,NATL,VDET,MDET,TIPS,NAMES data
-    class SB,FBC,WCC,HM,GWC,VRC,VDV,DMV,MDV,NPD,MO,TC,TA,TDC,LV_PAGE chart
+    class SB,FBC,WCC,HM,GWC,VRC,VDV,DMV,MDV,NPD,MO,TA,TDC,LV_PAGE chart
     class GC,DT shared
     class WP ext
   </div>
