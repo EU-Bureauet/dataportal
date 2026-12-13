@@ -16,7 +16,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Få styr på Europa-Parlamentet",
+  title: {
+    default: "EU-bureauets Dataportal - sådan stemmer Europa-Parlamentet",
+    template: "%s | EU-bureauets Dataportal",
+  },
   description: "Viden om afstemninger og lovgivning i Europa-Parlamentet",
   icons: {
     icon: [{ url: "/favicon.png?v=2", type: "image/png" }],

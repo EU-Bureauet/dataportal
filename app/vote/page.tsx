@@ -1,7 +1,7 @@
 "use client"
 
 import { Suspense } from "react";
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useSearchParams } from "next/navigation";
 import { VoteDetailsView } from "@/components/vote-details-view";
 import { VoteDetails } from "@/types/data";
@@ -27,6 +27,15 @@ function VotePage() {
     url,
     fetcher
   );
+
+  // The page is statically exported, so the vote-specific tab title can only
+  // be set client-side once the data has loaded.
+  const voteTitle = data && (data["Short Title"] || data["Document Title"] || `Afstemning #${data["Vote ID"]}`);
+  useEffect(() => {
+    if (voteTitle) {
+      document.title = `${voteTitle} | EU-bureauets Dataportal`;
+    }
+  }, [voteTitle]);
 
   if (!voteId) {
     return (

@@ -1,7 +1,7 @@
 "use client"
 
 import { Suspense } from "react";
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useSearchParams } from "next/navigation";
 import { MEPDetailView } from "@/components/mep-detail-view";
 import { MEPResponse } from "@/types/data";
@@ -27,6 +27,18 @@ function MEPDetailPage() {
     url,
     fetcher
   );
+
+  // The page is statically exported, so the MEP-specific tab title can only
+  // be set client-side once the data has loaded.
+  // full_name has the family name in capitals ("Auke ZIJLSTRA"), so build the
+  // name from its parts instead.
+  const titleMep = data?.meps.find(m => m.mep_id === mepId);
+  const mepName = titleMep && `${titleMep.given_name} ${titleMep.family_name}`;
+  useEffect(() => {
+    if (mepName) {
+      document.title = `${mepName} | EU-bureauets Dataportal`;
+    }
+  }, [mepName]);
 
   if (isLoading) {
     return (

@@ -138,7 +138,7 @@ export default function LandingPage() {
             EU-bureauets Dataportal
           </h1>
           <p className="text-xl md:text-2xl text-gray-700 mb-4 max-w-3xl mx-auto">
-            Få indsigt i hvordan Europa-Parlamentet stemmer
+            Sådan stemmer Europa-Parlamentet
           </p>
         </div>
       </div>
